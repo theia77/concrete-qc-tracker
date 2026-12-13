@@ -15,6 +15,16 @@ Agreed on 2026-12-13.
 5. The 100-150 mm slump range is a project specification (IS 456 Cl. 7.1 suggests
    75-100 mm for pumped concrete).
 
+## Simulation details added in Phase 5
+- The invalid sample has one cube 25% below the other two. The brief's 20% gives a
+  14.3% deviation from the average, which Cl. 15.4 counts as valid.
+- A truck with slump outside the range is turned away and replaced. Only the
+  planted truck is placed out of range.
+- Suppliers are allotted in shuffled blocks of 20 pours, so shares stay near
+  45/35/20.
+- For Phase 6: the standard deviation of a Table 11 group uses only the results up
+  to that group, so groups before the 30th result use Table 8.
+
 ## Schema and view rules (from the Phase 3 schema review)
 - One sample per truck, only from placed trucks, with cubes numbered 1 to 3.
 - A sample with fewer or more than 3 cubes at an age is `INCOMPLETE`, not valid.

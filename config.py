@@ -98,6 +98,7 @@ SLUMP_ROUND_MM = 5
 CUBE_NOISE_SD = 0.035
 R7_SIM_SD = 0.04
 
+SUPPLIER_BLOCK = 20   # pours; each block holds the exact shares, in random order
 SUPPLIERS = {
     "A": {"share": 0.45, "sd_factor": 0.90, "bias_mpa": 0.0},
     "B": {"share": 0.35, "sd_factor": 1.00, "bias_mpa": 0.0},
@@ -112,3 +113,23 @@ ELEMENT_GRADES = {
     "column_floors_16_22": 30,
     "slab_beam": 30,
 }
+
+# --- Simulated tower schedule (OWN RULE) ---
+BASEMENT_FLOOR, RAFT_FLOOR, TOP_FLOOR = -1, -2, 22    # ground floor is 0
+RAFT_POURS, RAFT_GAP_DAYS = 4, 4
+BASEMENT_WALL_POURS = 3
+FLOOR_CYCLE_DAYS = 7
+COLUMN_LEAD_DAYS = (2, 3)        # columns are cast this many days before the slab
+MONSOON_MONTHS = (7, 8, 9)
+MONSOON_MAX_SLIP_DAYS = 4
+POUR_VOLUME_M3 = {"raft": (300, 600), "basement_wall": (40, 80),
+                  "column_wall": (15, 35), "slab_beam": (60, 110)}
+FIRST_TRUCK_HOUR, TRUCK_INTERVAL_MIN = 6, 10
+
+# --- Planted problems (OWN RULE; CLAUDE.md 6.4, docs/DECISIONS.md) ---
+DRIFT_SUPPLIER, DRIFT_START_FLOOR, DRIFT_DAYS, DRIFT_SIZE_SD = "C", 9, 42, 1.0
+BAD_BATCH_FLOOR, BAD_BATCH_BELOW_FCK_MPA = 12, 5.0
+BAD_SLUMP_FLOOR, BAD_SLUMP_MM = 6, 200
+INVALID_SAMPLE_FLOOR, INVALID_CUBE_LOW_FRACTION = 10, 0.25
+UNDER_SAMPLED_VOLUME_M3 = 55                       # a basement wall pour
+LOW_GROUP_FROM_FLOOR, LOW_GROUP_MEAN_ABOVE_FCK = 3, 1.5
