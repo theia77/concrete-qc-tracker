@@ -66,6 +66,11 @@ MIX_ID_DECIMALS = 1
 MIN_OPC_PAIRS = 10          # fewer OPC_only pairs than this: use all mixes
 TEST_SIZE = 0.2             # share of mixes held out
 
+# --- IS 456 Table 5: durability limit for reinforced concrete ---
+EXPOSURE = "moderate"        # OWN RULE: assumed exposure of the simulated site
+MAX_WC_RATIO = {"mild": 0.55, "moderate": 0.50, "severe": 0.45,
+                "very_severe": 0.45, "extreme": 0.40}
+
 # --- Strength-age ratios (OWN RULE, derived from UCI data) ---
 # BEGIN GENERATED (written by src/uci_analysis.py, do not edit by hand)
 R7_MEDIAN = 0.6462  # basis: OPC_only
@@ -79,7 +84,7 @@ CUSUM_H = -4.0
 
 # --- Simulated site (OWN RULE) ---
 START_DATE = date(2025, 1, 6)
-AS_OF_DATE = date(2025, 12, 15)  # open question, see Phase 1 notes
+AS_OF_DAYS_AFTER_LAST_POUR = 10  # as-of date, so that some results are pending
 TRUCK_VOLUME_M3 = 7.0
 SLUMP_MIN_MM = 100   # project spec, pumped RMC
 SLUMP_MAX_MM = 150   # project spec, pumped RMC
@@ -89,9 +94,9 @@ CUBE_NOISE_SD = 0.035
 R7_SIM_SD = 0.04
 
 SUPPLIERS = {
-    "A": {"share": 0.45, "sd_factor": 0.90},
-    "B": {"share": 0.35, "sd_factor": 1.00},
-    "C": {"share": 0.20, "sd_factor": 1.15},
+    "A": {"share": 0.45, "sd_factor": 0.90, "bias_mpa": 0.0},
+    "B": {"share": 0.35, "sd_factor": 1.00, "bias_mpa": 0.0},
+    "C": {"share": 0.20, "sd_factor": 1.15, "bias_mpa": 0.0},
 }
 
 ELEMENT_GRADES = {

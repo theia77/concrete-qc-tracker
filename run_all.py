@@ -3,10 +3,11 @@
 Steps are added here phase by phase (see CLAUDE.md section 10).
 """
 import config
-from src import uci_analysis
+from src import build_db, uci_analysis
 
 STEPS = [  # (name, function), in run order
     ("UCI analysis", uci_analysis.run),
+    ("Database", build_db.run),
 ]
 
 

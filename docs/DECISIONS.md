@@ -1,0 +1,34 @@
+# Decisions that add to or change the project brief
+
+Agreed on 2026-12-13.
+
+## Simulation
+1. The planted bad batch also gets a slow 7-day ratio (R7_P10), so the warning
+   fires. With the median ratio it is close to a coin flip (about 19.4 MPa against a
+   19.3 MPa line for M35), so the 7-day rule can miss a batch like this.
+2. Random Table 11 failures in otherwise good data are kept and reported
+   separately from planted problems. A false positive is a flag the rules do not
+   justify.
+3. The as-of date is 10 days after the last pour, so some results are pending.
+4. Supplier bias is 0 for all three suppliers. Supplier C's drift is the only
+   planted shift in the mean.
+5. The 100-150 mm slump range is a project specification (IS 456 Cl. 7.1 suggests
+   75-100 mm for pumped concrete).
+
+## Schema and view rules (from the Phase 3 schema review)
+- One sample per truck, only from placed trucks, with cubes numbered 1 to 3.
+- A sample with fewer or more than 3 cubes at an age is `INCOMPLETE`, not valid.
+- Table 11 groups are ordered by test date, then truck arrival time, then sample id.
+  The brief's `test_date, sample_id` would sort `S10` before `S2` on the same day.
+- Affected quantity counts only placed trucks of the same grade.
+- The 15% validity test allows for floating point error, so exactly 15% is valid.
+- To test on the generated data: test date = cast date + age, and pour volume =
+  sum of placed truck volumes.
+
+## Extra conclusions
+1. **Concrete at risk:** pours, floors and m3 affected by a failed group
+   (IS 456 Cl. 16.3).
+2. **Warning scorecard:** days of notice given by the 7-day warning, what it
+   missed and what it wrongly flagged.
+3. **Testing fault or supplier fault:** scatter within a sample against scatter
+   between batches.
