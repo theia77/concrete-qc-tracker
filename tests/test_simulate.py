@@ -125,6 +125,7 @@ def test_low_group_is_one_table11_group_failing_on_mean_only(site, joined):
     start = ids.index(planted[0])
     assert start % config.TABLE11_GROUP_SIZE == 0 and ids[start:start + 4] == planted
     results = list(valid["mean_mpa"].iloc[start:start + 4])
+    assert config.DRIFT_SUPPLIER not in set(valid["supplier_id"].iloc[start:start + 4])
     assert min(results) >= 30 - config.TABLE11_INDIVIDUAL_MARGIN_MPA
     assert sum(results) / 4 < 30 + config.TABLE11_MEAN_MARGIN_MPA
 

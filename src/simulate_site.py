@@ -196,8 +196,9 @@ def _plant_low_group(batch, info, record):
     valid = of_grade[is_valid]
     valid = valid.sort_values(["cast_date", "arrival_time", "sample_id"]).reset_index(drop=True)
     size = config.TABLE11_GROUP_SIZE
-    start = next(i for i in range(0, len(valid), size)
-                 if valid.loc[i, "floor"] >= config.LOW_GROUP_FROM_FLOOR)
+    start = next(i for i in range(0, len(valid) - size + 1, size)
+                 if valid.loc[i, "floor"] >= config.LOW_GROUP_FROM_FLOOR
+                 and config.DRIFT_SUPPLIER not in set(valid.loc[i:i + size - 1, "supplier_id"]))
     chosen = valid.iloc[start:start + size]
     for row in chosen.itertuples():
         batch[row.sample_id]["mu"] = grade + config.LOW_GROUP_MEAN_ABOVE_FCK

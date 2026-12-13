@@ -15,6 +15,12 @@ CREATE TABLE rules (
     CHECK (is_code = 1 OR rationale IS NOT NULL)
 ) STRICT;
 
+-- Recommended action per pour status, filled from src/rules.py.
+CREATE TABLE actions (
+    status  TEXT PRIMARY KEY NOT NULL,
+    action  TEXT NOT NULL
+) STRICT;
+
 -- IS 456 Cl. 15.2.2: samples required up to each volume; above the last band
 -- rule SAMPLING_EXTRA_STEP applies.
 CREATE TABLE sampling_bands (
