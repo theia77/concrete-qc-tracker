@@ -40,6 +40,11 @@ MIN_RESULTS_FOR_ESTABLISHED_SD = 30
 SAMPLING_BANDS = ((5, 1), (15, 2), (30, 3), (50, 4))
 SAMPLING_EXTRA_STEP_M3 = 50   # above 50 m3: +1 per additional 50 m3 or part
 
+# --- Test ages in days ---
+EARLY_AGE_DAYS = 7     # early warning only (IS 456 Cl. 15.1.1)
+ACCEPT_AGE_DAYS = 28   # acceptance (IS 456 Cl. 15.1.1)
+LATE_AGE_DAYS = 56     # OWN RULE: spare cubes for a held pour
+
 # --- IS 456 Cl. 15.4: validity of a sample ---
 CUBES_PER_SAMPLE = 3
 MAX_CUBE_DEVIATION_PCT = 15.0

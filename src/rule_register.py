@@ -26,7 +26,7 @@ def rows():
         _code("SD_MIN_RESULTS", "Results needed before an established s replaces Table 8",
               config.MIN_RESULTS_FOR_ESTABLISHED_SD, "results", "IS 456:2000 Cl. 9.2.4.1", "A"),
         _code("ACCEPT_AGE", "Only the strength at this age decides acceptance",
-              28, "days", "IS 456:2000 Cl. 15.1.1", "A"),
+              config.ACCEPT_AGE_DAYS, "days", "IS 456:2000 Cl. 15.1.1", "A"),
         _code("SAMPLING_EXTRA_STEP", "One extra sample per additional volume above the last band",
               config.SAMPLING_EXTRA_STEP_M3, "m3", "IS 456:2000 Cl. 15.2.2", "B"),
         _code("CUBES_PER_SAMPLE", "Specimens per sample at 28 days",

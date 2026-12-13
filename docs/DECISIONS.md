@@ -25,6 +25,12 @@ Agreed on 2026-12-13.
 - To test on the generated data: test date = cast date + age, and pour volume =
   sum of placed truck volumes.
 
+## Pour status
+- A `HOLD` caused only by the 7-day warning is released once every 28-day sample
+  of the pour is in a passing Table 11 group. Other holds stay.
+- A pour waiting for its group of four is `PENDING_28D` with reason
+  `GROUP_INCOMPLETE`.
+
 ## Extra conclusions
 1. **Concrete at risk:** pours, floors and m3 affected by a failed group
    (IS 456 Cl. 16.3).
