@@ -1,0 +1,48 @@
+Original headers -> clean names:
+  1. Cement -> cement_kg_m3
+  2. Blast Furnace Slag -> slag_kg_m3
+  3. Fly Ash -> flyash_kg_m3
+  4. Water -> water_kg_m3
+  5. Superplasticizer -> superplasticizer_kg_m3
+  6. Coarse Aggregate -> coarse_agg_kg_m3
+  7. Fine Aggregate -> fine_agg_kg_m3
+  8. Age -> age_days
+  9. Concrete compressive strength -> strength_mpa
+
+Cleaning log:
+  rows_loaded: 1030
+  columns: 9
+  null_values: 0
+  exact_duplicates_removed: 25
+  rows_merged_by_averaging: 13
+  mix_age_pairs_averaged: 9
+  out_of_range_age: 0
+  out_of_range_strength: 0
+  out_of_range_wb_ratio: 0
+  rows_flagged_out_of_range: 0
+  rows_kept: 992
+  distinct_mixes: 427
+  shape_as_expected: True
+
+Rows per mix_type:
+mix_type
+OPC_only           231
+OPC+flyash         239
+OPC+slag           309
+OPC+slag+flyash    213
+
+Rows per age_days:
+  1: 2
+  3: 126
+  7: 118
+  14: 62
+  28: 416
+  56: 83
+  90: 54
+  91: 17
+  100: 52
+  120: 3
+  180: 26
+  270: 13
+  360: 6
+  365: 14
