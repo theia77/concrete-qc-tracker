@@ -3,13 +3,14 @@
 Steps are added here phase by phase (see CLAUDE.md section 10).
 """
 import config
-from src import build_db, cusum, simulate_site, uci_analysis
+from src import build_db, cusum, simulate_site, uci_analysis, validate
 
 STEPS = [  # (name, function), in run order
     ("UCI analysis", uci_analysis.run),
     ("Database", build_db.run),
     ("Simulated site", simulate_site.run),
     ("Checks and CUSUM", cusum.run),
+    ("Validation report", validate.run),
 ]
 
 

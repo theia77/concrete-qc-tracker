@@ -48,3 +48,11 @@ Agreed on 2026-12-13.
    missed and what it wrongly flagged.
 3. **Testing fault or supplier fault:** scatter within a sample against scatter
    between batches.
+
+## Phase 7: early watch and validation
+- A second CUSUM runs on 28-day strength predicted as 7-day / R7_MEDIAN, with the
+  same k and h. The 28-day CUSUM stays. Neither is an acceptance rule.
+- k and h are not tuned to any seed. On 100 simulated sites the early watch is
+  noisy (`outputs/seed_study.md`, run with `python -m src.seed_study`).
+- A flag's cause is found by comparing with a clean twin: the same random draws
+  without the planted weak strengths.

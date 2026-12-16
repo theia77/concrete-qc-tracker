@@ -65,5 +65,7 @@ def rows():
              "Tuned to notice a drift of about one s (NIST e-Handbook 6.3.2.3)"),
         _own("CUSUM_H", "CUSUM signals below this", config.CUSUM_H, "s",
              "Lower-sided decision limit (NIST e-Handbook 6.3.2.3)"),
+        _own("CUSUM_EARLY_WATCH", "Second CUSUM on 28-day strength predicted as 7-day result / this",
+             config.R7_MEDIAN, "-", "Earlier but noisier warning of a weakening supplier; never used for acceptance"),
     ]
     return out

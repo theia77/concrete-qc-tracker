@@ -133,3 +133,6 @@ BAD_SLUMP_FLOOR, BAD_SLUMP_MM = 6, 200
 INVALID_SAMPLE_FLOOR, INVALID_CUBE_LOW_FRACTION = 10, 0.25
 UNDER_SAMPLED_VOLUME_M3 = 55                       # a basement wall pour
 LOW_GROUP_FROM_FLOOR, LOW_GROUP_MEAN_ABOVE_FCK = 3, 1.5
+
+# --- Seed study (OWN RULE): the drift test repeated on other simulated sites ---
+STUDY_SEEDS = 100

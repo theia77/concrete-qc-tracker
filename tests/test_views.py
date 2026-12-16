@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
 
+import config
 from src import build_db, cusum, rules, simulate_site
 
 
@@ -181,7 +182,19 @@ def test_cusum_arithmetic(z, expected):
 
 
 def test_cusum_table_covers_every_valid_result(site):
-    n = site.execute("SELECT COUNT(*) FROM v_sample_results WHERE age_days=28 AND status='VALID'").fetchone()[0]
-    assert site.execute("SELECT COUNT(*) FROM supplier_cusum").fetchone()[0] == n
+    for basis, age in (("28D", 28), ("7D_PREDICTED", 7)):
+        n = site.execute("SELECT COUNT(*) FROM v_sample_results WHERE age_days=? AND status='VALID'",
+                         (age,)).fetchone()[0]
+        got = site.execute("SELECT COUNT(*) FROM supplier_cusum WHERE basis=?", (basis,)).fetchone()[0]
+        assert got == n > 0
     bad = site.execute("SELECT COUNT(*) FROM supplier_cusum WHERE is_signal <> (cusum < -4)").fetchone()[0]
     assert bad == 0
+
+
+def test_early_watch_predicts_28_days_from_7(small):
+    """OWN RULE: predicted 28-day = 7-day / R7_MEDIAN, then the same z and CUSUM."""
+    small.pour("P1", 10, [(flat(20.0), flat(38.25)), (flat(20.0), None)])
+    cusum.write(small.con)
+    z = small.con.execute("SELECT z FROM supplier_cusum WHERE basis='7D_PREDICTED' ORDER BY seq").fetchall()
+    assert [r[0] for r in z] == pytest.approx([(20.0 / config.R7_MEDIAN - 38.25) / 5] * 2)
+    assert small.one("SELECT COUNT(*) FROM supplier_cusum WHERE basis='28D'")[0] == 1

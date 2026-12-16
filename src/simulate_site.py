@@ -130,7 +130,7 @@ def _samples(rng, pours, trucks, under_sampled):
     return pd.DataFrame(rows)
 
 
-def _strengths(rng, pours, mixes, samples):
+def _strengths(rng, pours, mixes, samples, shifts):
     """Batch strength and cube values per sample, before planted changes and the date cut."""
     info = samples.merge(pours, on="pour_id").merge(mixes, on="mix_id")
     drift_from = date.fromisoformat(
@@ -139,7 +139,7 @@ def _strengths(rng, pours, mixes, samples):
     for row in info.itertuples():
         spec = config.SUPPLIERS[row.supplier_id]
         mean = row.target_mean_mpa + spec["bias_mpa"]
-        if row.supplier_id == config.DRIFT_SUPPLIER:
+        if shifts and row.supplier_id == config.DRIFT_SUPPLIER:
             elapsed = (date.fromisoformat(row.cast_date) - drift_from).days
             share = min(max(elapsed / config.DRIFT_DAYS, 0.0), 1.0)
             mean -= config.DRIFT_SIZE_SD * row.assumed_sd_mpa * share
@@ -155,7 +155,7 @@ def _cube_values(b):
             config.ACCEPT_AGE_DAYS: [round(float(b["mu"] * (1 + e)), 1) for e in b["noise28"]]}
 
 
-def _plant(batch, info, pours, trucks, drift_from):
+def _plant(batch, info, pours, trucks, drift_from, shifts):
     """Change the data for each planted problem and return the answer key."""
     info = info.merge(trucks[["truck_id", "arrival_time"]], on="truck_id")
     first_sample = lambda pour_id: info[info["pour_id"] == pour_id].sort_values("sample_id").iloc[0]
@@ -171,7 +171,8 @@ def _plant(batch, info, pours, trucks, drift_from):
            flag=f"CUSUM signal for supplier {config.DRIFT_SUPPLIER}")
 
     bad = first_sample(_first_pour(pours, "column_wall", config.BAD_BATCH_FLOOR))
-    batch[bad.sample_id].update(mu=bad.fck_mpa - config.BAD_BATCH_BELOW_FCK_MPA, r7=config.R7_P10)
+    if shifts:
+        batch[bad.sample_id].update(mu=bad.fck_mpa - config.BAD_BATCH_BELOW_FCK_MPA, r7=config.R7_P10)
     record("BAD_BATCH", bad.pour_id, bad.truck_id, bad.sample_id,
            "EARLY_WARNING_7D then INDIVIDUAL_FAIL (INVESTIGATE)")
 
@@ -187,7 +188,7 @@ def _plant(batch, info, pours, trucks, drift_from):
     return key, record, info
 
 
-def _plant_low_group(batch, info, record):
+def _plant_low_group(batch, info, record, shifts):
     """Four consecutive M30 results, on a group boundary, all passing singly but low on average."""
     grade = config.ELEMENT_GRADES["slab_beam"]
     of_grade = info[info["mix_id"] == f"M{grade}"]
@@ -200,14 +201,18 @@ def _plant_low_group(batch, info, record):
                  if valid.loc[i, "floor"] >= config.LOW_GROUP_FROM_FLOOR
                  and config.DRIFT_SUPPLIER not in set(valid.loc[i:i + size - 1, "supplier_id"]))
     chosen = valid.iloc[start:start + size]
-    for row in chosen.itertuples():
+    for row in chosen.itertuples() if shifts else ():
         batch[row.sample_id]["mu"] = grade + config.LOW_GROUP_MEAN_ABOVE_FCK
     record("LOW_GROUP_MEAN", ";".join(dict.fromkeys(chosen["pour_id"])),
            sample_id=";".join(chosen["sample_id"]), flag="GROUP_MEAN_FAIL (INVESTIGATE)")
 
 
-def generate():
-    """All site tables plus the answer key, as DataFrames."""
+def generate(shifts=True):
+    """All site tables plus the answer key, as DataFrames.
+
+    shifts=False gives the clean twin: the same random draws without the planted
+    weak strengths, to tell planted flags from chance ones.
+    """
     if config.R7_P10 is None:
         raise RuntimeError("Run the UCI analysis first: R7 values are missing")
     rng = np.random.default_rng(config.SEED)
@@ -218,10 +223,10 @@ def generate():
                   & (pours["volume_m3"] == config.UNDER_SAMPLED_VOLUME_M3)]
     under_sampled = walls.iloc[0]["pour_id"]
     samples = _samples(rng, pours, trucks, under_sampled)
-    batch, info, drift_from = _strengths(rng, pours, mixes, samples)
-    key, record, info = _plant(batch, info, pours, trucks, drift_from)
+    batch, info, drift_from = _strengths(rng, pours, mixes, samples, shifts)
+    key, record, info = _plant(batch, info, pours, trucks, drift_from, shifts)
     record("UNDER_SAMPLED", under_sampled, flag="UNDER_SAMPLED (HOLD)")
-    _plant_low_group(batch, info, record)
+    _plant_low_group(batch, info, record, shifts)
 
     as_of = (date.fromisoformat(pours["cast_date"].max())
              + timedelta(days=config.AS_OF_DAYS_AFTER_LAST_POUR))
