@@ -297,7 +297,9 @@ def run(verbose=True):
 
     charts = {"uci_strength_vs_age": chart_strength_age(df, curves), "uci_ratio_hist": chart_ratios(ratios)}
     for name, fig in charts.items():
-        fig.write_html(config.OUTPUT_DIR / f"{name}.html", include_plotlyjs="directory", div_id=name)
+        # LF endings, so a fresh run on Windows matches the committed files
+        (config.OUTPUT_DIR / f"{name}.html").write_text(
+            fig.to_html(include_plotlyjs="directory", div_id=name), encoding="utf-8", newline="\n")
 
     if verbose:
         print(report)
