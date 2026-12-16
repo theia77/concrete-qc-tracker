@@ -7,11 +7,14 @@ in Power BI keeps the name of its CSV file.
 ## Loading
 
 1. Get data > Text/CSV, and load every file in `outputs/powerbi/`.
-2. In Power Query, set these column types (CSV holds text):
+2. In Power Query, check the column types. Power BI usually detects them on load;
+   if a column came in as text, set it:
    - Date: `calendar[date]`, `v_sample_results[test_date]`, `v_pour_status[cast_date]`,
      `v_7day_warning[test_date]`, `supplier_cusum[test_date]`, `cubes[test_date]`.
-   - Whole number: every `age_days`, `floor`, `is_*` and `n_*` column.
-   - Decimal number: every `_mpa`, `_m3`, `_pct` column, and `cusum`, `z`.
+   - Whole number: every `age_days`, `floor`, `is_*` and `n_*` column, and `seq`,
+     `year`, `month_no`, `iso_week`, `cube_no`, `group_no`. `supplier_cusum[seq]`
+     must be a number, or the CUSUM chart puts its points in text order (1, 10, 100, 2).
+   - Decimal number: every `_mpa`, `_m3`, `_pct` column, and `cusum`, `z`, `sd_factor`.
 3. Mark `calendar` as the date table (Table tools > Mark as date table, column `date`).
 4. Turn off Auto date/time (File > Options > Current file > Data load).
 
