@@ -1,0 +1,4 @@
+mix_id,grade,fck_mpa,assumed_sd_mpa,target_mean_mpa,slump_min_mm,slump_max_mm,max_wc_ratio
+M30,M30,30.0,5.0,38.25,100,150,0.5
+M35,M35,35.0,5.0,43.25,100,150,0.5
+M40,M40,40.0,5.0,48.25,100,150,0.5

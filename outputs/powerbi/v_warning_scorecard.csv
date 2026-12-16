@@ -1,0 +1,11 @@
+basis,outcome,samples
+own result below fck - 3,caught,3
+own result below fck - 3,false alarm,1
+own result below fck - 3,missed,4
+own result below fck - 3,no verdict yet,18
+own result below fck - 3,quiet and passed,236
+sample in a failed Table 11 check,caught,3
+sample in a failed Table 11 check,false alarm,1
+sample in a failed Table 11 check,missed,26
+sample in a failed Table 11 check,no verdict yet,18
+sample in a failed Table 11 check,quiet and passed,214

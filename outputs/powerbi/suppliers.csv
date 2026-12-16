@@ -1,0 +1,4 @@
+supplier_id,name,plant_location,sd_factor
+A,RMC Plant A (simulated),Simulated location A,0.9
+B,RMC Plant B (simulated),Simulated location B,1.0
+C,RMC Plant C (simulated),Simulated location C,1.15
