@@ -1,0 +1,409 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "pour_table",
+  "position": {
+    "x": 20,
+    "y": 146,
+    "z": 4000,
+    "width": 1240,
+    "height": 320,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "pour_id"
+                }
+              },
+              "queryRef": "v_pour_status.pour_id",
+              "nativeQueryRef": "pour_id",
+              "displayName": "Pour"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "cast_date"
+                }
+              },
+              "queryRef": "v_pour_status.cast_date",
+              "nativeQueryRef": "cast_date",
+              "displayName": "Cast date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "floor"
+                }
+              },
+              "queryRef": "v_pour_status.floor",
+              "nativeQueryRef": "floor",
+              "displayName": "Floor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "element"
+                }
+              },
+              "queryRef": "v_pour_status.element",
+              "nativeQueryRef": "element",
+              "displayName": "Element"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mixes"
+                    }
+                  },
+                  "Property": "grade"
+                }
+              },
+              "queryRef": "mixes.grade",
+              "nativeQueryRef": "grade",
+              "displayName": "Grade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "supplier_id"
+                }
+              },
+              "queryRef": "v_pour_status.supplier_id",
+              "nativeQueryRef": "supplier_id",
+              "displayName": "Supplier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "volume_m3"
+                }
+              },
+              "queryRef": "v_pour_status.volume_m3",
+              "nativeQueryRef": "volume_m3",
+              "displayName": "Volume (m³)",
+              "format": "0"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "v_pour_status.status",
+              "nativeQueryRef": "status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "reason_codes"
+                }
+              },
+              "queryRef": "v_pour_status.reason_codes",
+              "nativeQueryRef": "reason_codes",
+              "displayName": "Reasons"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_pour_status"
+                    }
+                  },
+                  "Property": "recommended_action"
+                }
+              },
+              "queryRef": "v_pour_status.recommended_action",
+              "nativeQueryRef": "recommended_action",
+              "displayName": "Recommended action"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "v_pour_status"
+                  }
+                },
+                "Property": "pour_id"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "52.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.pour_id"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.cast_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "42.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.floor"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.element"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "46.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "mixes.grade"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "58.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.supplier_id"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.volume_m3"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "220.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.reason_codes"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "455.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "v_pour_status.recommended_action"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pours with status, reasons and recommended action · SIMULATED SITE DATA'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11L"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -3,7 +3,7 @@
 Steps are added here phase by phase (see CLAUDE.md section 10).
 """
 import config
-from src import build_db, cusum, dashboard, export_powerbi, simulate_site, uci_analysis, validate
+from src import build_db, build_pbip, cusum, dashboard, export_powerbi, simulate_site, uci_analysis, validate
 
 STEPS = [  # (name, function), in run order
     ("UCI analysis", uci_analysis.run),
@@ -13,6 +13,7 @@ STEPS = [  # (name, function), in run order
     ("Validation report", validate.run),
     ("Power BI exports", export_powerbi.run),
     ("HTML dashboard", dashboard.run),
+    ("Power BI report", build_pbip.run),
 ]
 
 

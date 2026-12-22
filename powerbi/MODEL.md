@@ -75,7 +75,7 @@ directly, for the same reason.
 
 ## DAX measures
 
-Put them in a measure table (Enter data > empty table named `Measures`).
+Put them in a measure table (Enter data > empty table named `QC Measures`; Power BI reserves the name `Measures`).
 `v_sample_verdicts` gives the verdict on the results used for acceptance, so
 invalid samples and 7-day results are already left out.
 
@@ -138,45 +138,99 @@ DIVIDE (
     CALCULATE ( SUM ( v_pour_status[volume_m3] ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) ),
     CALCULATE ( SUM ( v_pour_status[volume_m3] ), ALL ( suppliers ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) )
 ) * 100
+
+Total Pours =
+CALCULATE ( COUNTROWS ( v_pour_status ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) )
+
+Worst Status =
+-- The most serious status among the pours in context, in the same order of
+-- priority as v_pour_status: INVESTIGATE, HOLD, PENDING_28D, ACCEPT.
+VAR S = CALCULATETABLE ( VALUES ( v_pour_status[status] ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        "INVESTIGATE" IN S, "INVESTIGATE",
+        "HOLD" IN S, "HOLD",
+        "PENDING_28D" IN S, "PENDING_28D",
+        "ACCEPT" IN S, "ACCEPT"
+    )
+
+Status Colour =
+-- Cell background for the floor x element matrix: a light tint of each status
+-- colour (the same tints as outputs/dashboard.html), so the status text
+-- in the cell stays readable.
+SWITCH (
+    [Worst Status],
+    "INVESTIGATE", "#FBE3E3",
+    "HOLD", "#FFF4D6",
+    "PENDING_28D", "#F0EFEE",
+    "ACCEPT", "#E3F5E6"
+)
 ```
+
+The last three measures serve the report pages: `Total Pours` for the card,
+`Worst Status` and `Status Colour` for the floor x element matrix.
 
 `src/dashboard.py` (`measures`) works out the same eight figures from the same
 CSV files, and `tests/test_exports.py` checks them against SQL. The figures on
 the HTML preview are therefore the figures these measures should show with no
 filter applied.
 
+## Report file
+
+`powerbi/ConcreteQC.pbip` is the finished report, as a Power BI project (plain
+JSON and text, PBIR format). `src/build_pbip.py` writes it from this document:
+the measures are the DAX block above and the relationships the table above, so
+the two cannot drift. `python run_all.py` rebuilds it.
+
+1. Open `powerbi/ConcreteQC.pbip` in Power BI Desktop (2.160 or later was used).
+2. If the CSVs are not in this repo's `outputs/powerbi/`, set the folder in
+   Transform data > Edit parameters > `CsvFolder`.
+3. Select Refresh.
+
+All 11 measures were run in Power BI Desktop's engine on 2026-12-16. With no
+filter, and split by supplier, grade and month, they gave the same figures as
+pandas and the SQL views. All three pages were opened in Power BI Desktop and checked.
+
 ## Pages
 
-Every page title and chart title carries "SIMULATED SITE DATA".
+Every page title and chart title carries "SIMULATED SITE DATA". Page size 1280 x 720.
 
 ### 1. Overview
 
-- Cards: total pours, Pours on Hold, Pours to Investigate, Pass Rate % (28-day),
+- Cards: Total Pours, Pours on Hold, Pours to Investigate, Pass Rate % (28-day),
   Results Below fck, Invalid Samples, 7-Day Warnings, Avg Strength vs Target.
-- Matrix: rows `v_pour_status[floor]`, columns `v_pour_status[element]`, values the
-  first `v_pour_status[status]`. Conditional formatting by rules on the status text:
-  ACCEPT green, HOLD amber, INVESTIGATE red, PENDING_28D grey. Keep the text in
-  the cell, so status never rests on colour alone.
-- Scatter: x `v_sample_results[test_date]`, y `mean_mpa`, legend `suppliers[supplier_id]`,
-  small multiples by `mixes[grade]`, filter `age_days = 28` and `status = VALID`.
-  Add constant lines for fck, fck - 3 and the target mean of each grade
-  (Analytics pane, or a line measure per grade).
+- Matrix: rows `v_pour_status[floor]` (top floor first), columns
+  `v_pour_status[element]`, value `Worst Status`, cell background `Status Colour`.
+  The status text stays in the cell, so status never rests on colour alone.
+- One chart per grade (M30, M35, M40): each valid 28-day result as a dot, x
+  `v_sample_results[arrival_time]` (cast time), y `mean_mpa`, legend `supplier_id`,
+  with constant lines at fck, fck - 3 and the target mean. It is a line chart
+  with the line width set to 0, because a Power BI scatter chart does not
+  accept a date on its x-axis. `arrival_time` is unique for every valid 28-day
+  result, so each dot is one result. Plotting by test date would average results
+  tested on the same day and could hide a failing one (P0034 at 29.9 MPa
+  would be averaged with 47.3 and 41.8).
 
 ### 2. Supplier quality
 
-- Line chart: x `supplier_cusum[seq]`, y `supplier_cusum[cusum]`, small multiples
-  by `supplier_id`, legend `basis` (28D and 7D_PREDICTED), constant line at -4
-  (the decision limit h, OWN RULE).
+- One CUSUM chart per supplier: x `supplier_cusum[seq]`, y `cusum`, legend `basis`
+  (28D in the supplier's colour, 7D_PREDICTED in grey), drawn as steps, constant
+  line at h = -4 (the decision limit, OWN RULE).
 - Line charts: x `v_supplier_monthly[month]`, y `mean_minus_target_mpa`,
   `sd_of_margin_mpa` and `pct_below_fck`, legend `supplier_id`. One chart per
   measure: never two y-axes.
 - Bar: Supplier Share by `suppliers[supplier_id]`.
 
+Supplier colours are fixed per supplier (A #00A392, B #C4501C, C #C29200), as on
+the HTML dashboard, so a filter never repaints a supplier.
+
 ### 3. Pour drill-down
 
+- Slicers (dropdown): status, supplier, grade.
 - Table: `v_pour_status` pour_id, cast_date, floor, element, grade (from `mixes`),
   supplier_id, volume_m3, status, reason_codes, recommended_action.
 - Table: `cubes` cube_id, age_days, cube_no, test_date, strength_mpa, with
   `v_sample_results[mean_mpa]`, `max_dev_pct` and `status`. Clicking a pour in the
-  first table filters this one.
-- Slicers: status, supplier, grade.
+  first table filters this one, through the relationships
+  pour > sample result > cube.

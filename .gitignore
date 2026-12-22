@@ -5,3 +5,7 @@ __pycache__/
 
 # Project brief: kept local, holds personal details
 CLAUDE.md
+
+# Power BI Desktop local files
+powerbi/**/.pbi/
+*.abf

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ConcreteQC"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6d9d6942-d8af-58d8-96d1-1630c7e17789"
+  }
+}

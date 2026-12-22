@@ -27,12 +27,14 @@ know three things:
 |---|---|
 | `outputs/concrete_qc.db` | SQLite database: raw tables, a `rules` table and SQL views that run every check |
 | `outputs/dashboard.html` | Preview of the report in a browser: overview, supplier quality, pour drill-down |
-| `outputs/powerbi/*.csv` + `powerbi/MODEL.md` | One CSV per view, a calendar, and the Power BI model: relationships and 8 DAX measures |
+| `outputs/powerbi/*.csv` + `powerbi/MODEL.md` | One CSV per view, a calendar, and the Power BI model: relationships and 11 DAX measures |
+| `powerbi/ConcreteQC.pbip` | The Power BI report: 3 pages (overview, supplier quality, pour drill-down) over the CSVs, 11 DAX measures |
 | `outputs/validation_report.md` | Every planted problem against what the checks raised |
 | `outputs/uci_findings.md` | Strength-age analysis of the lab data and the 7/28-day ratio |
 | `outputs/seed_study.md` | The supplier-drift test repeated on 100 simulated sites |
 
 Open `outputs/dashboard.html` in a browser. It needs `outputs/plotly.min.js` next to it.
+In Power BI Desktop, open `powerbi/ConcreteQC.pbip` and select Refresh.
 
 ## Data
 
@@ -111,7 +113,8 @@ INVESTIGATE beats HOLD, which beats PENDING and ACCEPT. A hold caused only by th
    tables in Python (`src/rules.py`), without the SQL views, and compared. A
    "clean twin" site (the same random draws without the planted problems) shows
    which flags are caused by the planted problems and which happen by chance.
-6. **Exports and dashboard** (`src/export_powerbi.py`, `src/dashboard.py`).
+6. **Exports, dashboard and Power BI report** (`src/export_powerbi.py`, `src/dashboard.py`,
+   `src/build_pbip.py`).
 
 ## Results (simulated site)
 
@@ -157,8 +160,8 @@ Python 3.11, from the project folder:
 python -m venv .venv
 .venv\Scripts\activate            # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python run_all.py                 # under a minute: rebuilds every file in outputs/
-pytest                            # 154 tests
+python run_all.py                 # under a minute: rebuilds outputs/ and the Power BI project
+pytest                            # 161 tests
 python -m src.seed_study          # optional: 100 simulated sites, slower
 ```
 
@@ -184,8 +187,8 @@ planted problem, and that the dashboard figures match SQL.
 - The standard deviation is pooled per grade, not per supplier (IS 456
   Cl. 9.2.4.1(b) asks for a separate one when production changes significantly).
 - The small-quantity rule of amended Table 11 (up to 30 m³) is not applied.
-- The Power BI model is written out in `powerbi/MODEL.md` but has not been built
-  and tested in Power BI Desktop.
+- The Power BI report (`powerbi/ConcreteQC.pbip`) was built and checked in Power BI
+  Desktop 2.160 on one Windows laptop. It has not been published to the Power BI service.
 - The tracker supports decisions. It does not replace the engineer-in-charge or the PMC.
 
 ## Project layout
@@ -199,6 +202,7 @@ sql/                   schema, rules and the numbered check views
 src/                   analysis, simulation, CUSUM, validation, exports, dashboard
 tests/                 pytest
 powerbi/MODEL.md       Power BI model and DAX
+powerbi/ConcreteQC.*   Power BI project (report and model), written by src/build_pbip.py
 docs/                  IS code register, design decisions
 outputs/               database, dashboard, reports, Power BI CSVs
 ```

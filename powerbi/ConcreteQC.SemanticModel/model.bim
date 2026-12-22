@@ -1,0 +1,1914 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "actions",
+        "columns": [
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "action",
+            "dataType": "string",
+            "sourceColumn": "action",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "actions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\actions.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"status\", type text}, {\"action\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "calendar",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_no",
+            "dataType": "int64",
+            "sourceColumn": "month_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_key",
+            "dataType": "string",
+            "sourceColumn": "month_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "iso_week",
+            "dataType": "int64",
+            "sourceColumn": "iso_week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weekday",
+            "dataType": "string",
+            "sourceColumn": "weekday",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_sunday",
+            "dataType": "int64",
+            "sourceColumn": "is_sunday",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\calendar.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"date\", type date}, {\"year\", Int64.Type}, {\"month_no\", Int64.Type}, {\"month_name\", type text}, {\"month_key\", type text}, {\"iso_week\", Int64.Type}, {\"weekday\", type text}, {\"is_sunday\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "cubes",
+        "columns": [
+          {
+            "name": "cube_id",
+            "dataType": "string",
+            "sourceColumn": "cube_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_days",
+            "dataType": "int64",
+            "sourceColumn": "age_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cube_no",
+            "dataType": "int64",
+            "sourceColumn": "cube_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_date",
+            "dataType": "dateTime",
+            "sourceColumn": "test_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "strength_mpa",
+            "dataType": "double",
+            "sourceColumn": "strength_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result_key",
+            "dataType": "string",
+            "sourceColumn": "result_key",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "cubes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\cubes.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"cube_id\", type text}, {\"sample_id\", type text}, {\"age_days\", Int64.Type}, {\"cube_no\", Int64.Type}, {\"test_date\", type date}, {\"strength_mpa\", type number}, {\"result_key\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "deliveries",
+        "columns": [
+          {
+            "name": "truck_id",
+            "dataType": "string",
+            "sourceColumn": "truck_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "arrival_time",
+            "dataType": "dateTime",
+            "sourceColumn": "arrival_time",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "volume_m3",
+            "dataType": "double",
+            "sourceColumn": "volume_m3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "slump_mm",
+            "dataType": "int64",
+            "sourceColumn": "slump_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "placed",
+            "dataType": "int64",
+            "sourceColumn": "placed",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "deliveries",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\deliveries.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"truck_id\", type text}, {\"pour_id\", type text}, {\"arrival_time\", type datetime}, {\"volume_m3\", type number}, {\"slump_mm\", Int64.Type}, {\"placed\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "mixes",
+        "columns": [
+          {
+            "name": "mix_id",
+            "dataType": "string",
+            "sourceColumn": "mix_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fck_mpa",
+            "dataType": "double",
+            "sourceColumn": "fck_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "assumed_sd_mpa",
+            "dataType": "double",
+            "sourceColumn": "assumed_sd_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "target_mean_mpa",
+            "dataType": "double",
+            "sourceColumn": "target_mean_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "slump_min_mm",
+            "dataType": "int64",
+            "sourceColumn": "slump_min_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "slump_max_mm",
+            "dataType": "int64",
+            "sourceColumn": "slump_max_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "max_wc_ratio",
+            "dataType": "double",
+            "sourceColumn": "max_wc_ratio",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "mixes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\mixes.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"mix_id\", type text}, {\"grade\", type text}, {\"fck_mpa\", type number}, {\"assumed_sd_mpa\", type number}, {\"target_mean_mpa\", type number}, {\"slump_min_mm\", Int64.Type}, {\"slump_max_mm\", Int64.Type}, {\"max_wc_ratio\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "pours",
+        "columns": [
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cast_date",
+            "dataType": "dateTime",
+            "sourceColumn": "cast_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "floor",
+            "dataType": "int64",
+            "sourceColumn": "floor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "element",
+            "dataType": "string",
+            "sourceColumn": "element",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mix_id",
+            "dataType": "string",
+            "sourceColumn": "mix_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_m3",
+            "dataType": "double",
+            "sourceColumn": "volume_m3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_simulated",
+            "dataType": "int64",
+            "sourceColumn": "is_simulated",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "pours",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\pours.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"pour_id\", type text}, {\"cast_date\", type date}, {\"floor\", Int64.Type}, {\"element\", type text}, {\"mix_id\", type text}, {\"supplier_id\", type text}, {\"volume_m3\", type number}, {\"is_simulated\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "rules",
+        "columns": [
+          {
+            "name": "rule_id",
+            "dataType": "string",
+            "sourceColumn": "rule_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "description",
+            "dataType": "string",
+            "sourceColumn": "description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "threshold",
+            "dataType": "double",
+            "sourceColumn": "threshold",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_clause",
+            "dataType": "string",
+            "sourceColumn": "source_clause",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_code",
+            "dataType": "int64",
+            "sourceColumn": "is_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "checked",
+            "dataType": "string",
+            "sourceColumn": "checked",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rationale",
+            "dataType": "string",
+            "sourceColumn": "rationale",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "rules",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\rules.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"rule_id\", type text}, {\"description\", type text}, {\"threshold\", type number}, {\"unit\", type text}, {\"source_clause\", type text}, {\"is_code\", Int64.Type}, {\"checked\", type text}, {\"rationale\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "samples",
+        "columns": [
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "truck_id",
+            "dataType": "string",
+            "sourceColumn": "truck_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sample_no",
+            "dataType": "int64",
+            "sourceColumn": "sample_no",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "samples",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\samples.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"sample_id\", type text}, {\"pour_id\", type text}, {\"truck_id\", type text}, {\"sample_no\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "supplier_cusum",
+        "columns": [
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "basis",
+            "dataType": "string",
+            "sourceColumn": "basis",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "seq",
+            "dataType": "int64",
+            "sourceColumn": "seq",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_date",
+            "dataType": "dateTime",
+            "sourceColumn": "test_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "z",
+            "dataType": "double",
+            "sourceColumn": "z",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cusum",
+            "dataType": "double",
+            "sourceColumn": "cusum",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_signal",
+            "dataType": "int64",
+            "sourceColumn": "is_signal",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "supplier_cusum",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\supplier_cusum.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"supplier_id\", type text}, {\"basis\", type text}, {\"seq\", Int64.Type}, {\"sample_id\", type text}, {\"pour_id\", type text}, {\"grade\", type text}, {\"test_date\", type date}, {\"z\", type number}, {\"cusum\", type number}, {\"is_signal\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "suppliers",
+        "columns": [
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "plant_location",
+            "dataType": "string",
+            "sourceColumn": "plant_location",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_factor",
+            "dataType": "double",
+            "sourceColumn": "sd_factor",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "suppliers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\suppliers.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"supplier_id\", type text}, {\"name\", type text}, {\"plant_location\", type text}, {\"sd_factor\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_7day_warning",
+        "columns": [
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "truck_id",
+            "dataType": "string",
+            "sourceColumn": "truck_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fck_mpa",
+            "dataType": "double",
+            "sourceColumn": "fck_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_date",
+            "dataType": "dateTime",
+            "sourceColumn": "test_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "mean_7d_mpa",
+            "dataType": "double",
+            "sourceColumn": "mean_7d_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "expected_7d_mpa",
+            "dataType": "double",
+            "sourceColumn": "expected_7d_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "warning_line_mpa",
+            "dataType": "double",
+            "sourceColumn": "warning_line_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_warning",
+            "dataType": "int64",
+            "sourceColumn": "is_warning",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_7day_warning",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_7day_warning.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"sample_id\", type text}, {\"pour_id\", type text}, {\"truck_id\", type text}, {\"grade\", type text}, {\"fck_mpa\", type number}, {\"supplier_id\", type text}, {\"test_date\", type date}, {\"mean_7d_mpa\", type number}, {\"expected_7d_mpa\", type number}, {\"warning_line_mpa\", type number}, {\"is_warning\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_affected_concrete",
+        "columns": [
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "group_no",
+            "dataType": "int64",
+            "sourceColumn": "group_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "truck_id",
+            "dataType": "string",
+            "sourceColumn": "truck_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_m3",
+            "dataType": "double",
+            "sourceColumn": "volume_m3",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_affected_concrete",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_affected_concrete.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"reason\", type text}, {\"grade\", type text}, {\"group_no\", Int64.Type}, {\"pour_id\", type text}, {\"truck_id\", type text}, {\"volume_m3\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_pour_reasons",
+        "columns": [
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reason",
+            "dataType": "string",
+            "sourceColumn": "reason",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_pour_reasons",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_pour_reasons.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"pour_id\", type text}, {\"reason\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_pour_status",
+        "columns": [
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cast_date",
+            "dataType": "dateTime",
+            "sourceColumn": "cast_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "floor",
+            "dataType": "int64",
+            "sourceColumn": "floor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "element",
+            "dataType": "string",
+            "sourceColumn": "element",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mix_id",
+            "dataType": "string",
+            "sourceColumn": "mix_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_m3",
+            "dataType": "double",
+            "sourceColumn": "volume_m3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_simulated",
+            "dataType": "int64",
+            "sourceColumn": "is_simulated",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reason_codes",
+            "dataType": "string",
+            "sourceColumn": "reason_codes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_pass",
+            "dataType": "int64",
+            "sourceColumn": "n_pass",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_fail",
+            "dataType": "int64",
+            "sourceColumn": "n_fail",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_pending",
+            "dataType": "int64",
+            "sourceColumn": "n_pending",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recommended_action",
+            "dataType": "string",
+            "sourceColumn": "recommended_action",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_pour_status",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_pour_status.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"pour_id\", type text}, {\"cast_date\", type date}, {\"floor\", Int64.Type}, {\"element\", type text}, {\"mix_id\", type text}, {\"supplier_id\", type text}, {\"volume_m3\", type number}, {\"is_simulated\", Int64.Type}, {\"status\", type text}, {\"reason_codes\", type text}, {\"n_pass\", Int64.Type}, {\"n_fail\", Int64.Type}, {\"n_pending\", Int64.Type}, {\"recommended_action\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_sample_results",
+        "columns": [
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "truck_id",
+            "dataType": "string",
+            "sourceColumn": "truck_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mix_id",
+            "dataType": "string",
+            "sourceColumn": "mix_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fck_mpa",
+            "dataType": "double",
+            "sourceColumn": "fck_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "element",
+            "dataType": "string",
+            "sourceColumn": "element",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "floor",
+            "dataType": "int64",
+            "sourceColumn": "floor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cast_date",
+            "dataType": "dateTime",
+            "sourceColumn": "cast_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "arrival_time",
+            "dataType": "dateTime",
+            "sourceColumn": "arrival_time",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "age_days",
+            "dataType": "int64",
+            "sourceColumn": "age_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_date",
+            "dataType": "dateTime",
+            "sourceColumn": "test_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "n_cubes",
+            "dataType": "int64",
+            "sourceColumn": "n_cubes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mean_mpa",
+            "dataType": "double",
+            "sourceColumn": "mean_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "max_dev_pct",
+            "dataType": "double",
+            "sourceColumn": "max_dev_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_valid",
+            "dataType": "int64",
+            "sourceColumn": "is_valid",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result_key",
+            "dataType": "string",
+            "sourceColumn": "result_key",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_sample_results",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_sample_results.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"sample_id\", type text}, {\"pour_id\", type text}, {\"truck_id\", type text}, {\"mix_id\", type text}, {\"grade\", type text}, {\"fck_mpa\", type number}, {\"supplier_id\", type text}, {\"element\", type text}, {\"floor\", Int64.Type}, {\"cast_date\", type date}, {\"arrival_time\", type datetime}, {\"age_days\", Int64.Type}, {\"test_date\", type date}, {\"n_cubes\", Int64.Type}, {\"mean_mpa\", type number}, {\"max_dev_pct\", type number}, {\"status\", type text}, {\"is_valid\", Int64.Type}, {\"result_key\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_sample_verdicts",
+        "columns": [
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "verdict",
+            "dataType": "string",
+            "sourceColumn": "verdict",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "group_incomplete",
+            "dataType": "int64",
+            "sourceColumn": "group_incomplete",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_sample_verdicts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_sample_verdicts.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"sample_id\", type text}, {\"pour_id\", type text}, {\"verdict\", type text}, {\"group_incomplete\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_sampling_check",
+        "columns": [
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cast_date",
+            "dataType": "dateTime",
+            "sourceColumn": "cast_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "element",
+            "dataType": "string",
+            "sourceColumn": "element",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "floor",
+            "dataType": "int64",
+            "sourceColumn": "floor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_m3",
+            "dataType": "double",
+            "sourceColumn": "volume_m3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "required_samples",
+            "dataType": "int64",
+            "sourceColumn": "required_samples",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "actual_samples",
+            "dataType": "int64",
+            "sourceColumn": "actual_samples",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_short",
+            "dataType": "int64",
+            "sourceColumn": "is_short",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_sampling_check",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_sampling_check.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"pour_id\", type text}, {\"cast_date\", type date}, {\"element\", type text}, {\"floor\", Int64.Type}, {\"volume_m3\", type number}, {\"required_samples\", Int64.Type}, {\"actual_samples\", Int64.Type}, {\"is_short\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_scatter",
+        "columns": [
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_samples",
+            "dataType": "int64",
+            "sourceColumn": "n_samples",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "within_sample_sd_mpa",
+            "dataType": "double",
+            "sourceColumn": "within_sample_sd_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "between_sample_sd_mpa",
+            "dataType": "double",
+            "sourceColumn": "between_sample_sd_mpa",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_scatter",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_scatter.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"supplier_id\", type text}, {\"grade\", type text}, {\"n_samples\", Int64.Type}, {\"within_sample_sd_mpa\", type number}, {\"between_sample_sd_mpa\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_sd_used",
+        "columns": [
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_results",
+            "dataType": "int64",
+            "sourceColumn": "n_results",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "assumed_sd_mpa",
+            "dataType": "double",
+            "sourceColumn": "assumed_sd_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_mpa",
+            "dataType": "double",
+            "sourceColumn": "sd_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_source",
+            "dataType": "string",
+            "sourceColumn": "sd_source",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_sd_used",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_sd_used.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"grade\", type text}, {\"n_results\", Int64.Type}, {\"assumed_sd_mpa\", type number}, {\"sd_mpa\", type number}, {\"sd_source\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_slump_check",
+        "columns": [
+          {
+            "name": "truck_id",
+            "dataType": "string",
+            "sourceColumn": "truck_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "arrival_time",
+            "dataType": "dateTime",
+            "sourceColumn": "arrival_time",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "slump_mm",
+            "dataType": "int64",
+            "sourceColumn": "slump_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "placed",
+            "dataType": "int64",
+            "sourceColumn": "placed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "slump_min_mm",
+            "dataType": "int64",
+            "sourceColumn": "slump_min_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "slump_max_mm",
+            "dataType": "int64",
+            "sourceColumn": "slump_max_mm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "slump_status",
+            "dataType": "string",
+            "sourceColumn": "slump_status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_slump_check",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_slump_check.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"truck_id\", type text}, {\"pour_id\", type text}, {\"arrival_time\", type datetime}, {\"slump_mm\", Int64.Type}, {\"placed\", Int64.Type}, {\"slump_min_mm\", Int64.Type}, {\"slump_max_mm\", Int64.Type}, {\"slump_status\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_supplier_monthly",
+        "columns": [
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_results",
+            "dataType": "int64",
+            "sourceColumn": "n_results",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mean_mpa",
+            "dataType": "double",
+            "sourceColumn": "mean_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mean_minus_target_mpa",
+            "dataType": "double",
+            "sourceColumn": "mean_minus_target_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_of_margin_mpa",
+            "dataType": "double",
+            "sourceColumn": "sd_of_margin_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pct_below_fck",
+            "dataType": "double",
+            "sourceColumn": "pct_below_fck",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_supplier_monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_supplier_monthly.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"supplier_id\", type text}, {\"month\", type text}, {\"n_results\", Int64.Type}, {\"mean_mpa\", type number}, {\"mean_minus_target_mpa\", type number}, {\"sd_of_margin_mpa\", type number}, {\"pct_below_fck\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_table11_groups",
+        "columns": [
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "group_no",
+            "dataType": "int64",
+            "sourceColumn": "group_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_results",
+            "dataType": "int64",
+            "sourceColumn": "n_results",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fck_mpa",
+            "dataType": "double",
+            "sourceColumn": "fck_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "group_mean_mpa",
+            "dataType": "double",
+            "sourceColumn": "group_mean_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_mpa",
+            "dataType": "double",
+            "sourceColumn": "sd_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_source",
+            "dataType": "string",
+            "sourceColumn": "sd_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "required_mean_mpa",
+            "dataType": "double",
+            "sourceColumn": "required_mean_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mean_ok",
+            "dataType": "int64",
+            "sourceColumn": "mean_ok",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "all_individual_ok",
+            "dataType": "int64",
+            "sourceColumn": "all_individual_ok",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_arrival",
+            "dataType": "dateTime",
+            "sourceColumn": "first_arrival",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "last_arrival",
+            "dataType": "dateTime",
+            "sourceColumn": "last_arrival",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_table11_groups",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_table11_groups.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"grade\", type text}, {\"group_no\", Int64.Type}, {\"n_results\", Int64.Type}, {\"fck_mpa\", type number}, {\"group_mean_mpa\", type number}, {\"sd_mpa\", type number}, {\"sd_source\", type text}, {\"required_mean_mpa\", type number}, {\"mean_ok\", Int64.Type}, {\"all_individual_ok\", Int64.Type}, {\"first_arrival\", type datetime}, {\"last_arrival\", type datetime}, {\"status\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_table11_members",
+        "columns": [
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "truck_id",
+            "dataType": "string",
+            "sourceColumn": "truck_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "grade",
+            "dataType": "string",
+            "sourceColumn": "grade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fck_mpa",
+            "dataType": "double",
+            "sourceColumn": "fck_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_date",
+            "dataType": "dateTime",
+            "sourceColumn": "test_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "arrival_time",
+            "dataType": "dateTime",
+            "sourceColumn": "arrival_time",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "mean_mpa",
+            "dataType": "double",
+            "sourceColumn": "mean_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rn",
+            "dataType": "int64",
+            "sourceColumn": "rn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "assumed_sd_mpa",
+            "dataType": "double",
+            "sourceColumn": "assumed_sd_mpa",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "s1",
+            "dataType": "double",
+            "sourceColumn": "s1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "s2",
+            "dataType": "double",
+            "sourceColumn": "s2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "group_no",
+            "dataType": "int64",
+            "sourceColumn": "group_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "individual_ok",
+            "dataType": "int64",
+            "sourceColumn": "individual_ok",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_table11_members",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_table11_members.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"sample_id\", type text}, {\"pour_id\", type text}, {\"truck_id\", type text}, {\"grade\", type text}, {\"fck_mpa\", type number}, {\"supplier_id\", type text}, {\"test_date\", type date}, {\"arrival_time\", type datetime}, {\"mean_mpa\", type number}, {\"rn\", Int64.Type}, {\"assumed_sd_mpa\", type number}, {\"s1\", type number}, {\"s2\", type number}, {\"group_no\", Int64.Type}, {\"individual_ok\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_warning_outcomes",
+        "columns": [
+          {
+            "name": "sample_id",
+            "dataType": "string",
+            "sourceColumn": "sample_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pour_id",
+            "dataType": "string",
+            "sourceColumn": "pour_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_warning",
+            "dataType": "int64",
+            "sourceColumn": "is_warning",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "verdict",
+            "dataType": "string",
+            "sourceColumn": "verdict",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "below_individual_limit",
+            "dataType": "double",
+            "sourceColumn": "below_individual_limit",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_warning_outcomes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_warning_outcomes.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"sample_id\", type text}, {\"pour_id\", type text}, {\"is_warning\", Int64.Type}, {\"verdict\", type text}, {\"below_individual_limit\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "v_warning_scorecard",
+        "columns": [
+          {
+            "name": "basis",
+            "dataType": "string",
+            "sourceColumn": "basis",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "outcome",
+            "dataType": "string",
+            "sourceColumn": "outcome",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "samples",
+            "dataType": "int64",
+            "sourceColumn": "samples",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "v_warning_scorecard",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\v_warning_scorecard.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"basis\", type text}, {\"outcome\", type text}, {\"samples\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "QC Measures",
+        "columns": [
+          {
+            "name": "x",
+            "dataType": "int64",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[x]",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "QC Measures",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ROW ( \"x\", 1 )"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Pass Rate % (28-day)",
+            "expression": "-- Share of judged 28-day results whose Table 11 verdict is PASS (IS 456 Cl. 16.1).\n-- PENDING results (group of 4 not complete) are left out of both counts.\nVAR Passed = CALCULATE ( COUNTROWS ( v_sample_verdicts ), v_sample_verdicts[verdict] = \"PASS\" )\nVAR Judged = CALCULATE ( COUNTROWS ( v_sample_verdicts ), v_sample_verdicts[verdict] IN { \"PASS\", \"FAIL\" } )\nRETURN DIVIDE ( Passed, Judged ) * 100",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Results Below fck",
+            "expression": "-- Valid 28-day results below the characteristic strength. Below fck is allowed\n-- for some results by Table 11; this counts them, it does not fail them.\nCOUNTROWS (\n    FILTER (\n        v_sample_results,\n        v_sample_results[age_days] = 28\n            && v_sample_results[status] = \"VALID\"\n            && v_sample_results[mean_mpa] < v_sample_results[fck_mpa]\n    )\n)",
+            "formatString": "0"
+          },
+          {
+            "name": "Invalid Samples",
+            "expression": "-- A cube more than 15% from its sample mean (IS 456 Cl. 15.4).\nCALCULATE ( COUNTROWS ( v_sample_results ), v_sample_results[status] = \"INVALID\" )",
+            "formatString": "0"
+          },
+          {
+            "name": "Pours on Hold",
+            "expression": "CALCULATE (\n    COUNTROWS ( v_pour_status ),\n    v_pour_status[status] = \"HOLD\",\n    USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] )\n)",
+            "formatString": "0"
+          },
+          {
+            "name": "Pours to Investigate",
+            "expression": "CALCULATE (\n    COUNTROWS ( v_pour_status ),\n    v_pour_status[status] = \"INVESTIGATE\",\n    USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] )\n)",
+            "formatString": "0"
+          },
+          {
+            "name": "Avg Strength vs Target",
+            "expression": "-- Mean of (valid 28-day result - target mean of its grade), in MPa.\n-- Negative means the concrete is weaker than the mix was designed for.\nAVERAGEX (\n    FILTER (\n        v_sample_results,\n        v_sample_results[age_days] = 28 && v_sample_results[status] = \"VALID\"\n    ),\n    v_sample_results[mean_mpa] - RELATED ( mixes[target_mean_mpa] )\n)",
+            "formatString": "+0.00;-0.00;0.00"
+          },
+          {
+            "name": "7-Day Warnings",
+            "expression": "-- Samples whose 7-day mean is below fck x R7_P10 (OWN RULE, early warning only).\nSUM ( v_7day_warning[is_warning] )",
+            "formatString": "0"
+          },
+          {
+            "name": "Supplier Share",
+            "expression": "-- Share of poured volume, by supplier. Use with suppliers[supplier_id] on an axis.\nDIVIDE (\n    CALCULATE ( SUM ( v_pour_status[volume_m3] ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) ),\n    CALCULATE ( SUM ( v_pour_status[volume_m3] ), ALL ( suppliers ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) )\n) * 100",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Total Pours",
+            "expression": "CALCULATE ( COUNTROWS ( v_pour_status ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) )",
+            "formatString": "0"
+          },
+          {
+            "name": "Worst Status",
+            "expression": "-- The most serious status among the pours in context, in the same order of\n-- priority as v_pour_status: INVESTIGATE, HOLD, PENDING_28D, ACCEPT.\nVAR S = CALCULATETABLE ( VALUES ( v_pour_status[status] ), USERELATIONSHIP ( v_pour_status[cast_date], calendar[date] ) )\nRETURN\n    SWITCH (\n        TRUE (),\n        \"INVESTIGATE\" IN S, \"INVESTIGATE\",\n        \"HOLD\" IN S, \"HOLD\",\n        \"PENDING_28D\" IN S, \"PENDING_28D\",\n        \"ACCEPT\" IN S, \"ACCEPT\"\n    )"
+          },
+          {
+            "name": "Status Colour",
+            "expression": "-- Cell background for the floor x element matrix: a light tint of each status\n-- colour (the same tints as outputs/dashboard.html), so the status text\n-- in the cell stays readable.\nSWITCH (\n    [Worst Status],\n    \"INVESTIGATE\", \"#FBE3E3\",\n    \"HOLD\", \"#FFF4D6\",\n    \"PENDING_28D\", \"#F0EFEE\",\n    \"ACCEPT\", \"#E3F5E6\"\n)"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "cubes_result_key_v_sample_results",
+        "fromTable": "cubes",
+        "fromColumn": "result_key",
+        "toTable": "v_sample_results",
+        "toColumn": "result_key",
+        "isActive": true
+      },
+      {
+        "name": "v_sample_results_pour_id_v_pour_status",
+        "fromTable": "v_sample_results",
+        "fromColumn": "pour_id",
+        "toTable": "v_pour_status",
+        "toColumn": "pour_id",
+        "isActive": true
+      },
+      {
+        "name": "v_sample_verdicts_pour_id_v_pour_status",
+        "fromTable": "v_sample_verdicts",
+        "fromColumn": "pour_id",
+        "toTable": "v_pour_status",
+        "toColumn": "pour_id",
+        "isActive": true
+      },
+      {
+        "name": "v_7day_warning_pour_id_v_pour_status",
+        "fromTable": "v_7day_warning",
+        "fromColumn": "pour_id",
+        "toTable": "v_pour_status",
+        "toColumn": "pour_id",
+        "isActive": true
+      },
+      {
+        "name": "v_pour_status_mix_id_mixes",
+        "fromTable": "v_pour_status",
+        "fromColumn": "mix_id",
+        "toTable": "mixes",
+        "toColumn": "mix_id",
+        "isActive": true
+      },
+      {
+        "name": "v_pour_status_supplier_id_suppliers",
+        "fromTable": "v_pour_status",
+        "fromColumn": "supplier_id",
+        "toTable": "suppliers",
+        "toColumn": "supplier_id",
+        "isActive": true
+      },
+      {
+        "name": "supplier_cusum_supplier_id_suppliers",
+        "fromTable": "supplier_cusum",
+        "fromColumn": "supplier_id",
+        "toTable": "suppliers",
+        "toColumn": "supplier_id",
+        "isActive": true
+      },
+      {
+        "name": "v_supplier_monthly_supplier_id_suppliers",
+        "fromTable": "v_supplier_monthly",
+        "fromColumn": "supplier_id",
+        "toTable": "suppliers",
+        "toColumn": "supplier_id",
+        "isActive": true
+      },
+      {
+        "name": "v_sample_results_test_date_calendar",
+        "fromTable": "v_sample_results",
+        "fromColumn": "test_date",
+        "toTable": "calendar",
+        "toColumn": "date",
+        "isActive": true
+      },
+      {
+        "name": "v_7day_warning_test_date_calendar",
+        "fromTable": "v_7day_warning",
+        "fromColumn": "test_date",
+        "toTable": "calendar",
+        "toColumn": "date",
+        "isActive": true
+      },
+      {
+        "name": "supplier_cusum_test_date_calendar",
+        "fromTable": "supplier_cusum",
+        "fromColumn": "test_date",
+        "toTable": "calendar",
+        "toColumn": "date",
+        "isActive": true
+      },
+      {
+        "name": "v_pour_status_cast_date_calendar",
+        "fromTable": "v_pour_status",
+        "fromColumn": "cast_date",
+        "toTable": "calendar",
+        "toColumn": "date",
+        "isActive": false
+      }
+    ],
+    "expressions": [
+      {
+        "name": "CsvFolder",
+        "kind": "m",
+        "expression": "\"C:\\\\Users\\\\HP\\\\concrete-qc-tracker\\\\outputs\\\\powerbi\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"CsvFolder\", \"actions\", \"calendar\", \"cubes\", \"deliveries\", \"mixes\", \"pours\", \"rules\", \"samples\", \"supplier_cusum\", \"suppliers\", \"v_7day_warning\", \"v_affected_concrete\", \"v_pour_reasons\", \"v_pour_status\", \"v_sample_results\", \"v_sample_verdicts\", \"v_sampling_check\", \"v_scatter\", \"v_sd_used\", \"v_slump_check\", \"v_supplier_monthly\", \"v_table11_groups\", \"v_table11_members\", \"v_warning_outcomes\", \"v_warning_scorecard\"]"
+      }
+    ]
+  }
+}
