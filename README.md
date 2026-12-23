@@ -34,7 +34,8 @@ know three things:
 | `outputs/seed_study.md` | The supplier-drift test repeated on 100 simulated sites |
 
 Open `outputs/dashboard.html` in a browser. It needs `outputs/plotly.min.js` next to it.
-In Power BI Desktop, open `powerbi/ConcreteQC.pbip` and select Refresh.
+In Power BI Desktop, open `powerbi/ConcreteQC.pbip`, set `CsvFolder` (Transform data >
+Edit parameters) to the full path of your `outputs/powerbi` folder, and select Refresh.
 
 ## Data
 
@@ -163,7 +164,7 @@ python -m venv .venv
 .venv\Scripts\activate            # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py                 # under a minute: rebuilds outputs/ and the Power BI project
-pytest                            # 202 tests
+pytest                            # 203 tests
 python -m src.seed_study          # optional: 100 simulated sites, slower
 ```
 

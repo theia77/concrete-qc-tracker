@@ -67,7 +67,15 @@ def test_relationships_follow_model_md(project):
 def test_csv_folder_parameter(project):
     _, model, _ = project
     expr = next(e for e in model["expressions"] if e["name"] == "CsvFolder")["expression"]
-    assert str(config.POWERBI_DIR).replace("\\", "\\\\") in expr and "IsParameterQuery = true" in expr
+    assert build_pbip.EXAMPLE_CSV_FOLDER in expr and "IsParameterQuery = true" in expr
+
+
+def test_no_local_path_is_published(project):
+    out, _, _ = project
+    local = [str(config.ROOT), str(config.ROOT).replace("\\", "\\\\"), str(config.ROOT).replace("\\", "\\" * 4)]
+    for path in (p for p in out.rglob("*") if p.is_file()):
+        text = path.read_text(encoding="utf-8")
+        assert not any(p in text for p in local), path.name
 
 
 def test_every_visual_field_exists(project):

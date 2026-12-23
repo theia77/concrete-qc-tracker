@@ -184,8 +184,8 @@ the measures are the DAX block above and the relationships the table above, so
 the two cannot drift. `python run_all.py` rebuilds it.
 
 1. Open `powerbi/ConcreteQC.pbip` in Power BI Desktop (2.160 or later was used).
-2. If the CSVs are not in this repo's `outputs/powerbi/`, set the folder in
-   Transform data > Edit parameters > `CsvFolder`.
+2. In Transform data > Edit parameters, set `CsvFolder` to the full path of your
+   `outputs/powerbi` folder. The file ships with an example path.
 3. Select Refresh.
 
 All 11 measures were run in Power BI Desktop's engine on 2026-12-16. With no

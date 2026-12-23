@@ -1897,7 +1897,7 @@
       {
         "name": "CsvFolder",
         "kind": "m",
-        "expression": "\"C:\\\\Users\\\\HP\\\\concrete-qc-tracker\\\\outputs\\\\powerbi\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+        "expression": "\"C:\\path\\to\\concrete-qc-tracker\\outputs\\powerbi\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
       }
     ],
     "annotations": [

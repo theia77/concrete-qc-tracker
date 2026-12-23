@@ -5,9 +5,9 @@ the measures are its ```dax block and the relationships its relationship table.
 Column types are read from the CSV values. The report follows the page plan in
 MODEL.md, and every chart title carries "SIMULATED SITE DATA".
 
-Open powerbi/ConcreteQC.pbip in Power BI Desktop and refresh. The CSV folder is the
-model parameter CsvFolder (Transform data > Edit parameters), set at build time to
-this repo's outputs/powerbi.
+Open powerbi/ConcreteQC.pbip in Power BI Desktop, set the model parameter CsvFolder
+(Transform data > Edit parameters) to this repo's outputs/powerbi folder, and refresh.
+The file is published, so it carries an example path, never the builder's own.
 """
 from __future__ import annotations
 
@@ -92,6 +92,9 @@ MEASURE_FORMATS = {"Pass Rate % (28-day)": "0.0", "Avg Strength vs Target": "+0.
                    "Total Pours": "0"}
 
 
+EXAMPLE_CSV_FOLDER = r"C:\path\to\concrete-qc-tracker\outputs\powerbi"  # M text needs no escapes
+
+
 def model_bim(csv_dir: Path) -> dict:
     measures, rels = parse_model_md(MODEL_MD.read_text(encoding="utf-8"))
     for m in measures:
@@ -133,7 +136,6 @@ def model_bim(csv_dir: Path) -> dict:
                         "source": {"type": "calculated", "expression": 'ROW ( "x", 1 )'}}],
         "measures": measures,
     })
-    folder = str(csv_dir).replace("\\", "\\\\")
     return {
         "compatibilityLevel": 1567,
         "model": {
@@ -145,7 +147,7 @@ def model_bim(csv_dir: Path) -> dict:
             "relationships": rels,
             "expressions": [{
                 "name": "CsvFolder", "kind": "m",
-                "expression": f'"{folder}" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]',
+                "expression": f'"{EXAMPLE_CSV_FOLDER}" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]',
             }],
             "annotations": [{"name": "__PBI_TimeIntelligenceEnabled", "value": "0"},
                             {"name": "PBI_QueryOrder", "value": json.dumps(["CsvFolder"] + [t["name"] for t in tables[:-1]])}],
