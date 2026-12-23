@@ -427,7 +427,7 @@ Click a pour in the floor matrix to see its cubes.</p>
 <h2 id="h-suppliers">2. Supplier quality</h2>
 <p class="lead">The lower CUSUM adds up how far each supplier's results fall below the target mean
 (z = (x − target) / s). Crossing the decision line h means the supplier has been weak for long enough to act on.
-k and h are my own choices (NIST/SEMATECH e-Handbook 6.3.2.3).</p>
+k and h are my own choices (NIST/SEMATECH e-Handbook 6.3.2.3.1).</p>
 {_supplier_summary(frames, m)}
 {_figure(f2, t2, "cusum")}
 {_figure(f3, t3, "monthly")}

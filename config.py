@@ -16,7 +16,7 @@ DB_PATH = OUTPUT_DIR / "concrete_qc.db"
 
 SEED = 42  # OWN RULE: fixed so re-runs give identical output
 
-# --- IS 456 Table 8: assumed standard deviation, N/mm2, by grade fck ---
+# --- IS 456 Table 8 (as in Amendment 4): assumed standard deviation, N/mm2, by grade fck ---
 ASSUMED_SD_MPA = {
     10: 3.5, 15: 3.5,
     20: 4.0, 25: 4.0,
@@ -83,7 +83,7 @@ R7_P10 = 0.5513
 R7_N = 45
 # END GENERATED
 
-# --- CUSUM (OWN RULE; NIST/SEMATECH e-Handbook 6.3.2.3) ---
+# --- CUSUM (OWN RULE; NIST/SEMATECH e-Handbook 6.3.2.3.1) ---
 CUSUM_K = 0.5
 CUSUM_H = -4.0
 
@@ -91,8 +91,10 @@ CUSUM_H = -4.0
 START_DATE = date(2025, 1, 6)
 AS_OF_DAYS_AFTER_LAST_POUR = 10  # as-of date, so that some results are pending
 TRUCK_VOLUME_M3 = 7.0
-SLUMP_MIN_MM = 100   # project spec, pumped RMC
-SLUMP_MAX_MM = 150   # project spec, pumped RMC
+# Specified slump 125 mm (project spec, pumped RMC); IS 4926 Cl. 6.2.1 allows +/-25 mm
+# or 1/3 of the specified value, whichever is less, so 100-150 mm.
+SLUMP_MIN_MM = 100
+SLUMP_MAX_MM = 150
 SLUMP_SD_MM = 12.0
 SLUMP_ROUND_MM = 5
 CUBE_NOISE_SD = 0.035

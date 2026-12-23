@@ -1,4 +1,4 @@
-"""Lower one-sided CUSUM per supplier (OWN RULE; NIST/SEMATECH e-Handbook 6.3.2.3).
+"""Lower one-sided CUSUM per supplier (OWN RULE; NIST/SEMATECH e-Handbook 6.3.2.3.1).
 
 Two series per supplier, with the same k and h:
   28D            on 28-day results.

@@ -42,7 +42,7 @@ In Power BI Desktop, open `powerbi/ConcreteQC.pbip` and select Refresh.
 Research* 28(12); [UCI repository](https://archive.ics.uci.edu/dataset/165), CC BY 4.0).
 1,030 lab tests: each row is one mix tested at one age. They are lab specimens,
 many with slag, fly ash and superplasticizer, so they are used **only** for how
-strength grows with age, never as site results. Cleaning (duplicates averaged,
+strength grows with age, never as site results. Cleaning (exact duplicates removed, repeat tests averaged,
 range checks flagged, not deleted) leaves 992 rows and 427 mixes; 114 mixes have
 both a 7-day and a 28-day result.
 
@@ -62,23 +62,24 @@ source. IS = from an Indian Standard; OWN = my own rule, with the reason.
 | Check | Rule | Source |
 |---|---|---|
 | Target mean | max(fck + 1.65 s, fck + X) | IS 10262:2019 Cl. 4.2, Table 1 |
-| Standard deviation | Table 8 assumed s (5.0 MPa for M30-M50) until a grade has 30 valid results, then the established s | IS 456 Table 8, Cl. 9.2.4 |
+| Standard deviation | Table 8 assumed s (5.0 MPa for M30-M50) until a grade has 30 valid results, then the established s | IS 456 Table 8 (Amd. 4), Cl. 9.2.4 |
 | Sampling | 1-5 m³: 1 sample; 6-15: 2; 16-30: 3; 31-50: 4; then +1 per extra 50 m³ or part | IS 456 Cl. 15.2.2 |
 | Validity | Sample = 3 cubes. Invalid if a cube differs from the mean by more than 15% | IS 456 Cl. 15.3, 15.4 |
-| Acceptance | Consecutive non-overlapping groups of 4 valid 28-day results. Group mean ≥ max(fck + 0.825 s rounded to 0.5, fck + 3) **and** every result ≥ fck − 3 | IS 456 Cl. 16.1, Table 11 (as amended) |
+| Acceptance | Consecutive non-overlapping groups of 4 valid 28-day results. Group mean ≥ max(fck + 0.825 s rounded to 0.5, fck + 3) **and** every result ≥ fck − 3 | IS 456 Cl. 16.1, Table 11 (Amd. 4, 2013) |
 | Concrete at risk | A failed group puts every batch from its first to last sample at risk; a failed result only its own batch | IS 456 Cl. 16.3 |
-| Cores | At least 3; average ≥ 85% of cube strength, none below 75% | IS 456 Cl. 17.4 |
+| Cores | Required when cube results raise doubt. At least 3; average equivalent cube strength ≥ 85% of the specified strength, none below 75% | IS 456 Cl. 17.3 (Amd. 6, 2024), 17.4 |
 | 7-day early warning | Warn if the 7-day mean < fck × 0.5513 | OWN (see below) |
-| Slump | 100-150 mm at discharge (pumped RMC). Out of range: reject the truck, or hold the pour if it was placed | OWN (project spec) |
-| Supplier drift | Lower CUSUM on z = (x − target) / s with k = 0.5, signal below h = −4 | OWN (NIST/SEMATECH e-Handbook 6.3.2.3) |
+| Slump | 125 mm specified, ±25 mm at discharge (pumped RMC). Out of range: reject the truck, or hold the pour if it was placed | OWN (project spec); tolerance from IS 4926 Cl. 6.2.1 |
+| Supplier drift | Lower CUSUM on z = (x − target) / s with k = 0.5, signal below h = −4 | OWN (NIST/SEMATECH e-Handbook 6.3.2.3.1) |
 
 The pre-amendment Table 11 values (fck + 4 / fck − 4) are deliberately not used.
-`docs/IS_CODES.md` records how each clause was checked, and which ones still need
-checking against the official BIS text.
+Every clause was read in the text of the BIS document (public copies) on 2026-12-23.
+`docs/IS_CODES.md` lists them, with the amendments, what was not read, and answers to
+the questions an engineer is likely to ask.
 
 ### How the 7-day line was set
 
-IS 456 does not judge concrete at 7 days, so this is an early warning, never an
+IS 456 does not accept or reject concrete at 7 days, so this is an early warning, never an
 acceptance rule. From the UCI data, OPC-only mixes reach a median 64.6% of their
 28-day strength at 7 days; the 10th percentile is 55.1% (n = 45). A mix that only
 just reaches fck at 28 days, and gains strength as slowly as the slowest 10% of
@@ -92,7 +93,7 @@ to explain unless the concrete is weak. For M35 the line is 19.3 MPa.
 | ACCEPT | Valid 28-day results, and every Table 11 group the pour belongs to passes | None |
 | PENDING_28D | No 28-day verdict yet, no warning | Wait for results |
 | HOLD | 7-day warning, slump out of range but placed, an invalid sample, or fewer samples than Cl. 15.2.2 requires | Keep spare cubes for a 56-day test, don't strip props early, inform the PMC |
-| INVESTIGATE | A 28-day result fails Table 11 (a) or (b) | Stop loading the element and inform the PMC; NDT by UPV (IS 516 Part 5 Sec 1) and rebound hammer (Sec 4) together; if still doubtful, cores (IS 516 Part 4) judged by IS 456 Cl. 17.4; otherwise refer to the structural designer |
+| INVESTIGATE | A 28-day result fails Table 11 (a) or (b) | Stop loading the element and inform the PMC; at least 3 cores (IS 456 Cl. 17.3 and 17.4, IS 516 Part 4); UPV and rebound hammer together (IS 516 Part 5 Sec 1 and 4) to help show the extent, not instead of cores; if the cores fail, refer to the structural designer |
 
 INVESTIGATE beats HOLD, which beats PENDING and ACCEPT. A hold caused only by the
 7-day warning is released when the pour's 28-day results pass.
@@ -145,8 +146,9 @@ What the numbers say about the early-warning tools, honestly:
 - **CUSUM on 7-day results** (predicted 28-day strength = 7-day / 0.6462) flagged
   supplier C on 2025-06-13, three weeks earlier. On 100 simulated sites it saw the
   drift before Table 11 on 59%, against 10% for the 28-day CUSUM, but 64% of
-  suppliers with no drift also signalled at least once. It is a reason to look,
-  not proof.
+  suppliers with no drift also signalled at least once. On this site suppliers A
+  and B, which have no planted drift, signalled on both CUSUMs too. It is a reason
+  to look, not proof.
 
 UCI lab findings: OPC-only mixes reach a median 65% of 28-day strength at 7 days,
 slag mixes 56%. Gradient boosting on all 8 inputs predicts strength on unseen
@@ -161,7 +163,7 @@ python -m venv .venv
 .venv\Scripts\activate            # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python run_all.py                 # under a minute: rebuilds outputs/ and the Power BI project
-pytest                            # 161 tests
+pytest                            # 202 tests
 python -m src.seed_study          # optional: 100 simulated sites, slower
 ```
 
@@ -176,17 +178,20 @@ planted problem, and that the dashboard figures match SQL.
 
 - **The site data is simulated.** It shows that the checks work on problems I
   planted; it says nothing about any real site or supplier. The simulator and the
-  checks share `config.py`, so a wrong code value would pass the validation.
+  checks share `config.py`, so `tests/test_is_code_values.py` compares the code values
+  with numbers typed in separately from the IS texts.
 - The UCI data is from a lab and has many slag and fly-ash mixes. The 7-day line
-  uses its OPC-only mixes (n = 45), and IS 456 does not give a 7-day criterion.
+  uses its OPC-only mixes (n = 45), and IS 456 has no 7-day acceptance criterion.
 - The 7-day line, the slump range, k and h of the CUSUM are my own choices. k and h
   were not tuned.
-- Table 11 follows IS 456 as amended, from a secondary copy.
-  **Check it against the official amendment text before quoting it.** Several test
-  method codes (IS 516 parts, IS 1199, IS 4926) are cited by title only.
+- The IS texts were read in public copies, up to IS 456 Amendment 6 (June 2024).
+  Amendment 3 was not read; Amendment 4 replaced the table it changed. Confirm on the
+  BIS portal before using a value on a real project.
 - The standard deviation is pooled per grade, not per supplier (IS 456
   Cl. 9.2.4.1(b) asks for a separate one when production changes significantly).
-- The small-quantity rule of amended Table 11 (up to 30 m³) is not applied.
+- Table 11 Note 2 (small quantities, up to 30 m³) is not applied, because quantity is
+  read per grade. Read per pour, two pours (P0042, P0044) would pass instead of
+  INVESTIGATE; see `docs/IS_CODES.md`.
 - The Power BI report (`powerbi/ConcreteQC.pbip`) was built and checked in Power BI
   Desktop 2.160 on one Windows laptop. It has not been published to the Power BI service.
 - The tracker supports decisions. It does not replace the engineer-in-charge or the PMC.

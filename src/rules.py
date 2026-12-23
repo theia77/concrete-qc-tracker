@@ -103,7 +103,7 @@ def early_warning(result_7d_mpa, fck):
 
 
 def slump_status(slump_mm, low_mm, high_mm, placed):
-    """Project specification; measured at discharge (IS 1199 Part 2)."""
+    """Project specification with the IS 4926 Cl. 6.2.1 tolerance; tested to IS 1199 Part 2."""
     if low_mm <= slump_mm <= high_mm:
         return "IN_RANGE"
     return "HOLD" if placed else "REJECT_TRUCK"
@@ -132,11 +132,14 @@ def recommended_action(status):
     if status == "INVESTIGATE":
         return (
             "1. Stop further loading of the element and inform the PMC. "
-            "2. NDT: UPV (IS 516 Part 5 Sec 1) and rebound hammer (Sec 4) together. "
-            f"3. If still doubtful, take at least {config.CORE_MIN_COUNT} cores (IS 516 Part 4). "
-            f"4. IS 456 Cl. 17.4: core average >= {config.CORE_MEAN_MIN_FRACTION:.0%} of cube strength "
-            f"and no core < {config.CORE_SINGLE_MIN_FRACTION:.0%}; otherwise refer to the "
-            "structural designer for load test or strengthening."
+            f"2. Take at least {config.CORE_MIN_COUNT} cores (IS 456 Cl. 17.3 as amended in 2024, "
+            "Cl. 17.4; IS 516 Part 4). Average equivalent cube strength must be >= "
+            f"{config.CORE_MEAN_MIN_FRACTION:.0%} of the specified grade strength and no core "
+            f"< {config.CORE_SINGLE_MIN_FRACTION:.0%}. "
+            "3. UPV (IS 516 Part 5 Sec 1) and rebound hammer (Sec 4) together can help show the "
+            "extent; they do not replace the cores. "
+            "4. If the cores fail, refer to the structural designer. A load test (Cl. 17.6) may "
+            "be added where considered necessary."
         )
     return ""
 

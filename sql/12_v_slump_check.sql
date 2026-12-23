@@ -1,4 +1,5 @@
--- Project specification (OWN RULE), measured at discharge (IS 1199 Part 2).
+-- Project specification (OWN RULE) with the IS 4926 Cl. 6.2.1 tolerance, measured at
+-- discharge (IS 1199 Part 2).
 CREATE VIEW v_slump_check AS
 SELECT d.truck_id, d.pour_id, d.arrival_time, d.slump_mm, d.placed,
        m.slump_min_mm, m.slump_max_mm,
