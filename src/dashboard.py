@@ -29,8 +29,8 @@ STATUS = {
     "PENDING_28D": ("#8a8886", "#f0efee", "…", "Pending 28-day"),
 }
 STATUS_ORDER = ["INVESTIGATE", "HOLD", "PENDING_28D", "ACCEPT"]   # worst first
-ELEMENTS = {"raft": "Raft", "basement_wall": "Basement walls",
-            "column_wall": "Columns and shear walls", "slab_beam": "Slabs and beams"}
+ELEMENTS = {"column_wall": "Columns and shear walls", "slab_beam": "Slabs and beams",
+            "basement_wall": "Basement walls", "raft": "Raft"}
 GRADES = ["M30", "M35", "M40"]
 
 
@@ -299,7 +299,7 @@ h2 { font-size:20px; font-weight:600; margin:8px 0 4px; }
 h3 { font-size:15px; font-weight:600; margin:0 0 8px; }
 .lead { color:var(--ink-2); margin:0 0 16px; max-width:900px; }
 .card { background:var(--card); border:1px solid var(--line); padding:16px; margin-bottom:16px; }
-.kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-bottom:16px; }
+.kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:16px; }
 .kpi { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--ink-2); padding:12px 14px; }
 .kpi-label { color:var(--ink-2); font-size:12.5px; }
 .kpi-value { font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; margin:2px 0; }
@@ -333,6 +333,9 @@ select { font:inherit; padding:4px 6px; border:1px solid #8a8886; background:#ff
 #pour-table td.action { max-width:420px; font-size:12px; color:var(--ink-2); }
 #cube-panel .empty { color:var(--ink-2); }
 footer { color:var(--ink-2); font-size:12px; padding:0 28px 30px; max-width:1500px; margin:0 auto; }
+@media (max-width:700px) { header { position:static; padding:12px 16px; gap:10px; } main { padding:16px 12px 40px; }
+  .kpis { grid-template-columns:repeat(2, 1fr); } .card { padding:12px; overflow-x:auto; }
+  .js-plotly-plot { min-width:760px; } .matrix { min-width:640px; } .matrix th:first-child { width:48px; } footer { padding:0 12px 24px; } }
 """
 
 JS = """

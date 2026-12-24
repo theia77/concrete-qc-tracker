@@ -1,2 +1,5 @@
 * text=auto eol=lf
 data/raw/* -text
+*.png binary
+# Generated files: left out of GitHub's language count
+outputs/** linguist-generated

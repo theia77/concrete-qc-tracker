@@ -1,7 +1,8 @@
 # Concrete QC and IS 456 compliance tracker
 
-A tool that checks concrete cube results against IS 456, IS 516 and IS 1199
-criteria and classifies every pour as **accept**, **hold** or **investigate**.
+A tool that checks concrete cube, sampling and slump records against IS 456:2000
+(up to Amendment 6) and IS 4926, and classifies every pour as **accept**, **hold**,
+**investigate** or **pending**. IS 516 and IS 1199 are the test methods.
 Each flag traces back to an IS clause or to a rule I defined and labelled as my own.
 
 It uses 7- and 28-day cube strength, slump, grade and supplier data. Strength-age
@@ -10,6 +11,10 @@ are simulated**: a G+22 residential tower with problems planted on purpose, so i
 can be shown that the checks find them.
 
 Python, SQLite (SQL views), pandas, scikit-learn, Plotly, Power BI model with DAX.
+
+**[Open the live dashboard](https://theia77.github.io/concrete-qc-tracker/)** (nothing to install)
+
+![Overview: 55 simulated pours, with the status of each pour by floor](docs/img/overview.png)
 
 ## The problem
 
@@ -33,9 +38,24 @@ know three things:
 | `outputs/uci_findings.md` | Strength-age analysis of the lab data and the 7/28-day ratio |
 | `outputs/seed_study.md` | The supplier-drift test repeated on 100 simulated sites |
 
-Open `outputs/dashboard.html` in a browser. It needs `outputs/plotly.min.js` next to it.
+The [live dashboard](https://theia77.github.io/concrete-qc-tracker/) is the same file as
+`outputs/dashboard.html`. To open it from a local copy, it needs `outputs/plotly.min.js` next to it.
 In Power BI Desktop, open `powerbi/ConcreteQC.pbip`, set `CsvFolder` (Transform data >
 Edit parameters) to the full path of your `outputs/powerbi` folder, and select Refresh.
+
+### One pour, from status to cubes
+
+P0034 is a planted bad batch. The 7-day mean of 16.0 MPa was below the 19.3 MPa warning
+line, and 21 days later the 28-day mean of 29.9 MPa failed the individual limit of 32 MPa.
+
+![Cube results and recommended action for pour P0034](docs/img/pour-drilldown.png)
+
+### Supplier drift
+
+Supplier C was planted to weaken by one standard deviation over six weeks. Suppliers A and
+B were not, and their signals are false alarms.
+
+![CUSUM chart for each supplier](docs/img/supplier-cusum.png)
 
 ## Data
 
@@ -51,8 +71,8 @@ both a 7-day and a 28-day result.
 4,594 m³, 697 truck deliveries, 262 samples, 1,521 cubes, from three RMC suppliers
 (about 45/35/20%). Grades: raft M40, basement walls M35, columns M40/M35/M30 by
 floor band, slabs and beams M30. Batch strength follows the target mean and
-IS 456 standard deviations; cube scatter and the 7/28-day ratio come from the UCI
-analysis. Every simulated row has `is_simulated = 1`, and every chart title says
+IS 456 standard deviations. The median 7/28-day ratio comes from the UCI analysis; its
+spread (0.04) and the scatter between cubes (3.5%) are my own assumptions. Every simulated row has `is_simulated = 1`, and every chart title says
 "SIMULATED SITE DATA".
 
 ## The rules
