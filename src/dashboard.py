@@ -409,7 +409,7 @@ def build_html(frames):
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concrete QC tracker: preview ({SIM})</title>
+<title>Concrete QC tracker ({SIM})</title>
 <style>{CSS}</style>
 <script src="plotly.min.js"></script>
 </head><body>
