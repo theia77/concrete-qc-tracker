@@ -94,7 +94,8 @@ source. IS = from an Indian Standard; OWN = my own rule, with the reason.
 | Supplier drift | Lower CUSUM on z = (x − target) / s with k = 0.5, signal below h = −4 | OWN (NIST/SEMATECH e-Handbook 6.3.2.3.1) |
 
 The pre-amendment Table 11 values (fck + 4 / fck − 4) are deliberately not used.
-Every clause was read in the text of the BIS document (public copies) on 2026-12-23.
+Every clause was read in the text of the BIS document (public copies) on 2026-12-23, and
+IS 456 Amendment 3 on 2026-12-26.
 `docs/IS_CODES.md` lists them, with the amendments, what was not read, and answers to
 the questions an engineer is likely to ask.
 
@@ -206,8 +207,7 @@ planted problem, and that the dashboard figures match SQL.
 - The 7-day line, the slump range, k and h of the CUSUM are my own choices. k and h
   were not tuned.
 - The IS texts were read in public copies, up to IS 456 Amendment 6 (June 2024).
-  Amendment 3 was not read; Amendment 4 replaced the table it changed. Confirm on the
-  BIS portal before using a value on a real project.
+  Confirm on the BIS portal before using a value on a real project.
 - The standard deviation is pooled per grade, not per supplier (IS 456
   Cl. 9.2.4.1(b) asks for a separate one when production changes significantly).
 - Table 11 Note 2 (small quantities, up to 30 m³) is not applied, because quantity is

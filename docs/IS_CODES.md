@@ -1,6 +1,6 @@
 # Indian Standards used by this tracker
 
-Checked on 2026-12-23. How each entry was checked:
+Checked on 2026-12-23 (IS 456 Amendment 3 on 2026-12-26). How each entry was checked:
 
 - **A**: the clause was read in the text of the BIS document. The copies are public
   ones (Internet Archive, law.resource.org and engineering sites), not bought from BIS.
@@ -15,7 +15,7 @@ Before quoting a value in a contract or a report, confirm it on the BIS portal
 |---|---|---|
 | 1 (June 2001) | Table 11 col. 3; "four non-overlapping consecutive" in Cl. 16.1; Cl. 7.1 slump table | yes (poor scan) |
 | 2 (September 2005) | none found | yes (poor scan) |
-| 3 (2007) | changed Table 11, which Amendment 4 then replaced in full | **no** |
+| 3 (August 2007) | Table 11, M20 and above: fck + 4 became fck + 3 and fck - 4 became fck - 3. Amendment 4 then replaced the table. Nothing else in it affects a rule here | yes |
 | 4 (May 2013) | **Table 11 and Table 8 replaced** | yes |
 | 5 (July 2019) | none on acceptance; new formwork striking table | yes |
 | 6 (June 2024) | **Cl. 17.3 replaced, Cl. 17.5 deleted**: cores are now required when cube results raise doubt | yes |
@@ -53,7 +53,8 @@ IS 383:2016 (aggregates), IS 3812 (Part 1):2013 (fly ash), IS 16714:2018 (GGBS).
 ## Questions likely to be asked
 
 - **Why fck - 3 and not fck - 4?** The 2000 text had fck + 4 / fck - 4 for M20 and above.
-  Amendment 4 replaced the table with one rule for M15 and above.
+  Amendment 3 (August 2007) changed both to 3. Amendment 4 (May 2013) then replaced the
+  table with one rule for M15 and above, keeping the 3.
 - **Why is M30's group limit 34 and not 34.125?** 0.825 x 5.0 = 4.125, which the table
   rounds to the nearest 0.5: 4.0.
 - **When does X govern the target mean?** Only when s is low, below 3.94 for M30 to M60
